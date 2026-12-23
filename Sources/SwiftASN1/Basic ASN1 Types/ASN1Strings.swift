@@ -41,7 +41,7 @@ public struct ASN1UTF8String: DERImplicitlyTaggable, BERImplicitlyTaggable, Hash
     }
 
     @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+    public init(stringLiteral value: String) {
         self.bytes = ArraySlice(value.utf8)
     }
 
@@ -95,7 +95,7 @@ public struct ASN1TeletexString: DERImplicitlyTaggable, BERImplicitlyTaggable, H
     }
 
     @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+    public init(stringLiteral value: String) {
         self.bytes = ArraySlice(value.utf8)
     }
 
@@ -160,7 +160,7 @@ public struct ASN1PrintableString: DERImplicitlyTaggable, BERImplicitlyTaggable,
     }
 
     @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+    public init(stringLiteral value: String) {
         self.bytes = ArraySlice(value.utf8)
         precondition(Self._isValid(self.bytes))
     }
@@ -255,7 +255,7 @@ public struct ASN1VisibleString: DERImplicitlyTaggable, BERImplicitlyTaggable, H
     }
 
     @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+    public init(stringLiteral value: String) {
         self.bytes = ArraySlice(value.utf8)
         precondition(Self._isValid(self.bytes))
     }
@@ -322,7 +322,7 @@ public struct ASN1UniversalString: DERImplicitlyTaggable, BERImplicitlyTaggable,
     }
 
     @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+    public init(stringLiteral value: String) {
         self.bytes = ArraySlice(value.utf8)
     }
 
@@ -370,7 +370,7 @@ public struct ASN1BMPString: DERImplicitlyTaggable, BERImplicitlyTaggable, Hasha
     }
 
     @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+    public init(stringLiteral value: String) {
         guard
             value.utf16.allSatisfy({ codeUnit in
                 !(0xD800...0xDFFF).contains(codeUnit)
@@ -447,7 +447,7 @@ public struct ASN1IA5String: DERImplicitlyTaggable, BERImplicitlyTaggable, Hasha
     }
 
     @inlinable
-    public init(stringLiteral value: StringLiteralType) {
+    public init(stringLiteral value: String) {
         self.bytes = ArraySlice(value.utf8)
         precondition(Self._isValid(self.bytes))
     }

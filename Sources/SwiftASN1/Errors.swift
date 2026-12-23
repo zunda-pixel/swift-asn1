@@ -233,7 +233,17 @@ extension ASN1Error {
         public static let tooFewOIDComponents = ErrorCode(.tooFewOIDComponents)
 
         public var description: String {
-            return String(describing: self.backingCode)
+            // Embedded Swift has no reflection, so `String(describing:)` cannot print the case name.
+            switch self.backingCode {
+            case .unexpectedFieldType: return "unexpectedFieldType"
+            case .invalidASN1Object: return "invalidASN1Object"
+            case .invalidASN1IntegerEncoding: return "invalidASN1IntegerEncoding"
+            case .truncatedASN1Field: return "truncatedASN1Field"
+            case .unsupportedFieldLength: return "unsupportedFieldLength"
+            case .invalidPEMDocument: return "invalidPEMDocument"
+            case .invalidStringRepresentation: return "invalidStringRepresentation"
+            case .tooFewOIDComponents: return "tooFewOIDComponents"
+            }
         }
     }
 }

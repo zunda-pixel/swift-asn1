@@ -1605,4 +1605,18 @@ class ASN1Tests: XCTestCase {
         XCTAssertThrowsError(try ASN1ObjectIdentifier(berEncoded: node))
         XCTAssertThrowsError(try ASN1ObjectIdentifier(derEncoded: node))
     }
+
+    func testErrorCodeDescriptions() {
+        let codes: [ASN1Error.ErrorCode] = [
+            .unexpectedFieldType, .invalidASN1Object, .invalidASN1IntegerEncoding, .truncatedASN1Field,
+            .unsupportedFieldLength, .invalidPEMDocument, .invalidStringRepresentation, .tooFewOIDComponents,
+        ]
+        XCTAssertEqual(
+            codes.map { $0.description },
+            [
+                "unexpectedFieldType", "invalidASN1Object", "invalidASN1IntegerEncoding", "truncatedASN1Field",
+                "unsupportedFieldLength", "invalidPEMDocument", "invalidStringRepresentation", "tooFewOIDComponents",
+            ]
+        )
+    }
 }

@@ -93,12 +93,17 @@ public struct ASN1ObjectIdentifier: DERImplicitlyTaggable, BERImplicitlyTaggable
             do {
                 subcomponents.append(try content.readUIntUsing8BitBytesASN1Discipline())
             } catch {
+                #if hasFeature(Embedded)
+                // Embedded Swift cannot interpolate an `any Error`.
+                preconditionFailure("ASN1ObjectIdentifier validates the encoded format during initialisation.")
+                #else
                 preconditionFailure(
                     """
                     Error while trying to read UInt using 8 bit ASN.1 Discipline: \(error). \
                     ASN1ObjectIdentifier validates the encoded format during initialisation and this should be impossible.
                     """
                 )
+                #endif
             }
         }
 
